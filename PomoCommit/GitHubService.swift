@@ -41,8 +41,22 @@ final class GitHubService {
             errorMessage = nil
         } catch {
             if error is GitHubError { stats = nil }  // ağ hatasında eski veri kalsın
-            errorMessage = error.localizedDescription
+            errorMessage = Self.message(for: error)
         }
+    }
+
+    nonisolated static func message(for error: Error) -> String {
+        if let error = error as? GitHubError { return error.localizedDescription }
+        if let error = error as? URLError {
+            switch error.code {
+            case .notConnectedToInternet, .networkConnectionLost, .timedOut,
+                 .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed:
+                return "İnternet bağlantısı yok."
+            default: break
+            }
+        }
+        if error is DecodingError { return "GitHub'dan beklenmedik yanıt geldi." }
+        return "GitHub verisi alınamadı."
     }
 
     private func fetch(username: String, token: String) async throws -> [ContributionDay] {

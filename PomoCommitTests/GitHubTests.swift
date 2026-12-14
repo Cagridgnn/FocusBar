@@ -55,6 +55,29 @@ struct GitHubParseTests {
         #expect(stats.lastSevenDays(today: "2026-12-14").isEmpty)
     }
 
+    @Test func errorMessages() {
+        #expect(GitHubService.message(for: URLError(.notConnectedToInternet)) == "İnternet bağlantısı yok.")
+        #expect(GitHubService.message(for: URLError(.timedOut)) == "İnternet bağlantısı yok.")
+        #expect(GitHubService.message(for: GitHubError.unauthorized) == GitHubError.unauthorized.localizedDescription)
+        #expect(GitHubService.message(for: URLError(.badServerResponse)) == "GitHub verisi alınamadı.")
+        let decoding = Result { try GitHubService.parse(Data("çöp".utf8)) }
+        if case .failure(let error) = decoding {
+            #expect(GitHubService.message(for: error) == "GitHub'dan beklenmedik yanıt geldi.")
+        } else {
+            Issue.record("bozuk JSON hata vermeliydi")
+        }
+    }
+
+    @Test @MainActor func refreshWithoutCredentialsShowsHint() async {
+        let service = GitHubService(
+            keychain: KeychainStore(service: "PomoCommitTests-\(UUID())", account: "none"),
+            defaults: UserDefaults(suiteName: "PomoCommitTests-\(UUID())")!
+        )
+        await service.refresh()
+        #expect(service.stats == nil)
+        #expect(service.errorMessage == GitHubError.missingCredentials.localizedDescription)
+    }
+
     @Test func keychainRoundTrip() {
         let store = KeychainStore(service: "PomoCommitTests-\(UUID())", account: "test")
         defer { store.delete() }

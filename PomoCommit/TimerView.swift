@@ -1,3 +1,4 @@
+import Charts
 import SwiftUI
 
 struct TimerView: View {
@@ -57,6 +58,16 @@ struct TimerView: View {
             if let stats = github.stats {
                 Text("Bugün: \(stats.count(on: today)) katkı · Seri: \(stats.streak(today: today)) gün")
                     .font(.caption)
+                Chart(stats.lastSevenDays(today: today), id: \.date) { day in
+                    BarMark(
+                        x: .value("Gün", String(day.date.suffix(2))),  // ayın günü: "08"…"14"
+                        y: .value("Katkı", day.count)
+                    )
+                    .foregroundStyle(day.date == today ? Color.accentColor : Color.green)
+                }
+                .chartYAxis(.hidden)
+                .frame(height: 60)
+                .accessibilityLabel("Son 7 günün katkı grafiği")
             }
             if let error = github.errorMessage {
                 Text(error)
