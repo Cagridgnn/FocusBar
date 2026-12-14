@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TimerView: View {
     let timer: PomodoroTimer
+    let github: GitHubService
 
     private var phaseName: String {
         switch timer.phase {
@@ -35,6 +36,8 @@ struct TimerView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Divider()
+            githubSection
+            Divider()
             HStack {
                 // LSUIElement uygulamada ayar penceresi arkada açılabiliyor; önce öne al.
                 SettingsLink { Text("Ayarlar…") }
@@ -44,5 +47,23 @@ struct TimerView: View {
         }
         .padding()
         .frame(width: 240)
+        .task { await github.refresh() }
+    }
+
+    @ViewBuilder private var githubSection: some View {
+        let today = PomodoroTimer.dayKey(timer.now)
+        VStack(spacing: 4) {
+            Text("GitHub").font(.subheadline.bold())
+            if let stats = github.stats {
+                Text("Bugün: \(stats.count(on: today)) katkı · Seri: \(stats.streak(today: today)) gün")
+                    .font(.caption)
+            }
+            if let error = github.errorMessage {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
     }
 }

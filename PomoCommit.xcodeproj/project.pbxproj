@@ -287,8 +287,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = 9MQKV6XDB4;
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9MQKV6XDB4;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.PomoCommitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -301,8 +301,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = 9MQKV6XDB4;
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9MQKV6XDB4;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.PomoCommitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
