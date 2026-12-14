@@ -1,0 +1,22 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        # Ad-hoc imza: Developer ID olmadan Apple Silicon'da çalışması için gerekli; notarize değil.
+        run: |
+          xcodebuild build -scheme PomoCommit -configuration Release -destination 'platform=macOS' \
+            -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
+      - name: Zip
+        run: ditto -c -k --keepParent build/Build/Products/Release/PomoCommit.app "PomoCommit-${GITHUB_REF_NAME}.zip"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "PomoCommit-${GITHUB_REF_NAME}.zip" --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md
