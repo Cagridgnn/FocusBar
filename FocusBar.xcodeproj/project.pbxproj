@@ -138,10 +138,10 @@
 				};
 			};
 			buildConfigurationList = A10000000000000000000070 /* Build configuration list for PBXProject "FocusBar" */;
-			developmentRegion = en;
+			developmentRegion = tr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
+				tr,
 				Base,
 			);
 			mainGroup = A10000000000000000000002;

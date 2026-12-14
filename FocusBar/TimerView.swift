@@ -126,11 +126,10 @@ struct TimerView: View {
             .chartYAxis(.hidden)
             .chartXAxis {
                 AxisMarks(values: .stride(by: .day)) {
-                    AxisValueLabel(format: .dateTime.weekday(.narrow), centered: true)
+                    AxisValueLabel(format: .dateTime.weekday(.abbreviated), centered: true)
                 }
             }
             .frame(height: 64)
-            .environment(\.locale, Locale(identifier: "tr_TR"))  // arayüz Türkçe; gün harfleri de öyle olsun
             .accessibilityLabel("Son 7 günün odak turları")
             HStack(spacing: 16) {
                 Label("Bugün \(timer.focusCount(on: timer.now))", systemImage: "flame.fill")
