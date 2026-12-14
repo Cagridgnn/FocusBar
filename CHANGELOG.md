@@ -1,3 +1,7 @@
+## Unreleased
+
+- Removed the GitHub contributions section and its token setting. If you added a token, delete it on GitHub under Settings → Developer settings.
+
 ## v1.0.0
 
 First release.
