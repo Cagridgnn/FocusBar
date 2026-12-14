@@ -45,7 +45,8 @@ struct TimerView: View {
 
     private var ring: some View {
         ZStack {
-            Circle().stroke(tint.opacity(0.18), lineWidth: 10)
+            // Nötr iz: menünün cam arka planı ne renk olursa olsun görünür.
+            Circle().stroke(Color.primary.opacity(0.12), lineWidth: 10)
             Circle()
                 .trim(from: 0, to: progress)
                 .stroke(tint, style: StrokeStyle(lineWidth: 10, lineCap: .round))
@@ -57,8 +58,11 @@ struct TimerView: View {
                     .monospacedDigit()
                     .contentTransition(.numericText())
                 Text(phaseName)
-                    .font(.subheadline)
-                    .foregroundStyle(tint)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 2)
+                    .background(tint, in: Capsule())
             }
         }
         .frame(width: 170, height: 170)
