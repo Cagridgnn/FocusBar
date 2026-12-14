@@ -7,8 +7,6 @@ struct PomoCommitApp: App {
     init() {
         let timer = PomodoroTimer()
         self.timer = timer
-        // shortcut: SwiftPM'de Info.plist yok; Xcode projesine geçince LSUIElement = true ile değiştir.
-        NSApplication.shared.setActivationPolicy(.accessory)
         Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             MainActor.assumeIsolated { timer.tick() }
         }
