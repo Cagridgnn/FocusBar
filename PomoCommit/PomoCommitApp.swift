@@ -16,9 +16,10 @@ struct PomoCommitApp: App {
         MenuBarExtra {
             TimerView(timer: timer)
         } label: {
-            let icon = timer.phase == .focus ? "brain.head.profile" : "cup.and.saucer"
-            Text("\(Image(systemName: icon)) \(PomodoroTimer.format(timer.remaining))")
-                .monospacedDigit()
+            HStack {
+                Image(systemName: timer.phase == .focus ? "brain.head.profile" : "cup.and.saucer")
+                Text(PomodoroTimer.format(timer.remaining)).monospacedDigit()
+            }
         }
         .menuBarExtraStyle(.window)
     }
