@@ -5,16 +5,72 @@ import Testing
 @MainActor
 struct PomodoroTimerTests {
     let t0 = Date(timeIntervalSinceReferenceDate: 0)
+    // Her test kendi boş UserDefaults'unu alır; gerçek ayarlar testleri etkilemez.
+    let defaults = UserDefaults(suiteName: "PomoCommitTests-\(UUID())")!
+
+    func makeTimer() -> PomodoroTimer { PomodoroTimer(defaults: defaults) }
+
+    @Test func durationsPersistAcrossInstances() {
+        let timer = makeTimer()
+        timer.focusDuration = 50 * 60
+        timer.shortBreakDuration = 10 * 60
+        let reloaded = makeTimer()
+        #expect(reloaded.focusDuration == 50 * 60)
+        #expect(reloaded.shortBreakDuration == 10 * 60)
+        #expect(reloaded.longBreakDuration == 15 * 60)
+        #expect(reloaded.remaining == 50 * 60)
+    }
+
+    @Test func completedFocusIsCountedForTodayAndPersists() {
+        let timer = makeTimer()
+        let now = Date()
+        timer.start(now: now)
+        timer.tick(now: now + 25 * 60)
+        #expect(timer.focusCount(on: now) == 1)
+        #expect(timer.weekFocusCount(containing: now) == 1)
+        #expect(makeTimer().focusCount(on: now) == 1)
+    }
+
+    @Test func skippedFocusIsNotLogged() {
+        let timer = makeTimer()
+        timer.start(now: t0)
+        timer.skip()
+        #expect(timer.focusLog.isEmpty)
+    }
+
+    @Test func focusEndingBeforeMidnightCountsForThatDayAfterLateWake() {
+        let cal = Calendar.current
+        let start = cal.date(bySettingHour: 23, minute: 30, second: 0, of: Date())!
+        let timer = makeTimer()
+        timer.start(now: start)
+        timer.tick(now: start + 8 * 3600)  // sabah uyanış
+        #expect(timer.focusCount(on: start) == 1)
+        #expect(timer.focusCount(on: start + 8 * 3600) == 0)
+    }
+
+    @Test func weekCountSumsDaysOfSameWeekOnly() {
+        let cal = Calendar.current
+        let week = cal.dateInterval(of: .weekOfYear, for: Date())!
+        let timer = makeTimer()
+        for dayOffset in [0, 2, 2, 7] {  // 7 = sonraki haftanın ilk günü
+            let day = cal.date(byAdding: .day, value: dayOffset, to: week.start)! + 3600
+            timer.start(now: day)
+            timer.tick(now: day + timer.focusDuration)
+            timer.skip()  // moladan odak'a dön
+        }
+        #expect(timer.weekFocusCount(containing: week.start) == 3)
+        #expect(timer.weekFocusCount(containing: week.end + 3600) == 1)
+    }
 
     @Test func startsAsStoppedFocusWithFullDuration() {
-        let timer = PomodoroTimer()
+        let timer = makeTimer()
         #expect(timer.phase == .focus)
         #expect(!timer.isRunning)
         #expect(timer.remaining == 25 * 60)
     }
 
     @Test func countsDownFromEndDate() {
-        let timer = PomodoroTimer()
+        let timer = makeTimer()
         timer.start(now: t0)
         timer.tick(now: t0 + 60)
         #expect(timer.remaining == 24 * 60)
@@ -22,7 +78,7 @@ struct PomodoroTimerTests {
     }
 
     @Test func pauseFreezesAndResumeContinues() {
-        let timer = PomodoroTimer()
+        let timer = makeTimer()
         timer.start(now: t0)
         timer.pause(now: t0 + 100)
         timer.tick(now: t0 + 1000)  // duraklatılmışken zaman geçer
@@ -33,7 +89,7 @@ struct PomodoroTimerTests {
     }
 
     @Test func finishedFocusMovesToShortBreakAndStops() {
-        let timer = PomodoroTimer()
+        let timer = makeTimer()
         timer.start(now: t0)
         timer.tick(now: t0 + 25 * 60)
         #expect(timer.phase == .shortBreak)
@@ -43,7 +99,7 @@ struct PomodoroTimerTests {
     }
 
     @Test func longSleepStillEndsPhaseOnlyOnce() {
-        let timer = PomodoroTimer()
+        let timer = makeTimer()
         timer.start(now: t0)
         timer.tick(now: t0 + 3 * 3600)  // uykudan uyanış
         #expect(timer.phase == .shortBreak)
@@ -51,7 +107,7 @@ struct PomodoroTimerTests {
     }
 
     @Test func everyFourthFocusGetsLongBreak() {
-        let timer = PomodoroTimer()
+        let timer = makeTimer()
         var now = t0
         var breaks: [Phase] = []
         for _ in 0..<8 {
@@ -65,7 +121,7 @@ struct PomodoroTimerTests {
     }
 
     @Test func skippedFocusDoesNotCount() {
-        let timer = PomodoroTimer()
+        let timer = makeTimer()
         timer.start(now: t0)
         timer.skip()
         #expect(timer.phase == .shortBreak)
@@ -76,7 +132,7 @@ struct PomodoroTimerTests {
     }
 
     @Test func resetRestoresFullDuration() {
-        let timer = PomodoroTimer()
+        let timer = makeTimer()
         timer.start(now: t0)
         timer.pause(now: t0 + 300)
         timer.reset()

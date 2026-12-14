@@ -9,10 +9,28 @@ enum Phase: Equatable {
 /// böylece Mac uykudan uyanınca süre kaymaz. `now` parametreleri testte zamanı sürmek için.
 @MainActor @Observable
 final class PomodoroTimer {
-    var focusDuration: TimeInterval = 25 * 60
-    var shortBreakDuration: TimeInterval = 5 * 60
-    var longBreakDuration: TimeInterval = 15 * 60
+    private enum Key {
+        static let focus = "focusDuration", shortBreak = "shortBreakDuration", longBreak = "longBreakDuration"
+        static let log = "focusLog"
+    }
+
+    @ObservationIgnored private let defaults: UserDefaults
+
+    var focusDuration: TimeInterval { didSet { defaults.set(focusDuration, forKey: Key.focus) } }
+    var shortBreakDuration: TimeInterval { didSet { defaults.set(shortBreakDuration, forKey: Key.shortBreak) } }
+    var longBreakDuration: TimeInterval { didSet { defaults.set(longBreakDuration, forKey: Key.longBreak) } }
     var focusesPerLongBreak = 4
+
+    /// "yyyy-MM-dd" → o gün tamamlanan odak turu. Günde bir kayıt, büyümesi önemsiz.
+    private(set) var focusLog: [String: Int] { didSet { defaults.set(focusLog, forKey: Key.log) } }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        focusDuration = defaults.object(forKey: Key.focus) as? TimeInterval ?? 25 * 60
+        shortBreakDuration = defaults.object(forKey: Key.shortBreak) as? TimeInterval ?? 5 * 60
+        longBreakDuration = defaults.object(forKey: Key.longBreak) as? TimeInterval ?? 15 * 60
+        focusLog = defaults.dictionary(forKey: Key.log) as? [String: Int] ?? [:]
+    }
 
     private(set) var phase: Phase = .focus
     private(set) var completedFocuses = 0
@@ -70,12 +88,33 @@ final class PomodoroTimer {
 
     private func advance(completed: Bool) {
         if phase == .focus {
-            if completed { completedFocuses += 1 }
+            if completed {
+                completedFocuses += 1
+                // Uykudan geç uyanılsa da tur, bittiği güne yazılır.
+                focusLog[Self.dayKey(endDate ?? now), default: 0] += 1
+            }
             phase = completed && completedFocuses % focusesPerLongBreak == 0 ? .longBreak : .shortBreak
         } else {
             phase = .focus
         }
         reset()
+    }
+
+    func focusCount(on date: Date) -> Int {
+        focusLog[Self.dayKey(date)] ?? 0
+    }
+
+    func weekFocusCount(containing date: Date) -> Int {
+        let calendar = Calendar.current
+        guard let week = calendar.dateInterval(of: .weekOfYear, for: date) else { return 0 }
+        return (0..<7)
+            .compactMap { calendar.date(byAdding: .day, value: $0, to: week.start) }
+            .reduce(0) { $0 + focusCount(on: $1) }
+    }
+
+    static func dayKey(_ date: Date) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
     /// 1499.2 sn → "25:00" (yukarı yuvarlar, böylece 0:00 sadece bitişte görünür).

@@ -19,17 +19,28 @@ struct TimerView: View {
                 .monospacedDigit()
             HStack {
                 Button(timer.isRunning ? "Duraklat" : "Başlat") {
-                    timer.isRunning ? timer.pause() : timer.start()
+                    if timer.isRunning {
+                        timer.pause()
+                        Notifier.cancel()
+                    } else {
+                        timer.start()
+                        if let end = timer.endDate { Notifier.schedule(at: end, phase: timer.phase) }
+                    }
                 }
                 .keyboardShortcut(.defaultAction)
-                Button("Sıfırla") { timer.reset() }
-                Button("Atla") { timer.skip() }
+                Button("Sıfırla") { timer.reset(); Notifier.cancel() }
+                Button("Atla") { timer.skip(); Notifier.cancel() }
             }
-            Text("Tamamlanan odak: \(timer.completedFocuses)")
+            Text("Bugün: \(timer.focusCount(on: timer.now)) tur · Bu hafta: \(timer.weekFocusCount(containing: timer.now)) tur")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Divider()
-            Button("Çıkış") { NSApplication.shared.terminate(nil) }
+            HStack {
+                // LSUIElement uygulamada ayar penceresi arkada açılabiliyor; önce öne al.
+                SettingsLink { Text("Ayarlar…") }
+                    .simultaneousGesture(TapGesture().onEnded { NSApp.activate() })
+                Button("Çıkış") { NSApplication.shared.terminate(nil) }
+            }
         }
         .padding()
         .frame(width: 240)
