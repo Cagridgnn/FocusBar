@@ -2,10 +2,12 @@ import Foundation
 import Testing
 @testable import FocusBar
 
-@MainActor
+@MainActor @Suite(.serialized)
 struct TimerEffectsTests {
     private func makeTimer() -> PomodoroTimer {
-        PomodoroTimer(defaults: UserDefaults(suiteName: "FocusBarTests-\(UUID())")!)
+        let defaults = UserDefaults(suiteName: "FocusBarTests.Effects")!
+        defaults.removePersistentDomain(forName: "FocusBarTests.Effects")
+        return PomodoroTimer(defaults: defaults)
     }
 
     @Test func notificationScheduledOnStartAndCancelledOnStop() {

@@ -2,11 +2,17 @@ import Foundation
 import Testing
 @testable import FocusBar
 
-@MainActor
+// Sabit, boşaltılan bir ayar alanı: gerçek ayarlar etkilenmez, her çalıştırmada yeni dosya birikmez.
+// Alan paylaşıldığı için testler sırayla koşar.
+@MainActor @Suite(.serialized)
 struct PomodoroTimerTests {
     let t0 = Date(timeIntervalSinceReferenceDate: 0)
-    // Her test kendi boş UserDefaults'unu alır; gerçek ayarlar testleri etkilemez.
-    let defaults = UserDefaults(suiteName: "FocusBarTests-\(UUID())")!
+    let defaults: UserDefaults
+
+    init() {
+        defaults = UserDefaults(suiteName: "FocusBarTests.Timer")!
+        defaults.removePersistentDomain(forName: "FocusBarTests.Timer")
+    }
 
     func makeTimer() -> PomodoroTimer { PomodoroTimer(defaults: defaults) }
 
