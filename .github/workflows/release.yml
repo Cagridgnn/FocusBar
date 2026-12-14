@@ -16,7 +16,10 @@ jobs:
             -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
       - name: Zip
         run: ditto -c -k --keepParent build/Build/Products/Release/FocusBar.app "FocusBar-${GITHUB_REF_NAME}.zip"
+      - name: Release notes
+        # Only this version's section of CHANGELOG.md.
+        run: awk -v tag="## $GITHUB_REF_NAME" '$0 == tag {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "FocusBar-${GITHUB_REF_NAME}.zip" --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md
+        run: gh release create "$GITHUB_REF_NAME" "FocusBar-${GITHUB_REF_NAME}.zip" --title "$GITHUB_REF_NAME" --notes-file notes.md

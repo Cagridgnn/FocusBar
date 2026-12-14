@@ -36,7 +36,7 @@ struct TimerView: View {
                 Spacer()
                 Button { NSApplication.shared.terminate(nil) } label: { Label("Çıkış", systemImage: "power") }
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(.plain)
             .foregroundStyle(.secondary)
             .font(.callout)
         }
@@ -106,8 +106,9 @@ struct TimerView: View {
     private func iconButton(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.title3).frame(width: 32, height: 32)
+                .contentShape(Rectangle())  // .plain stilde boş alan da tıklansın
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(.plain)
         .foregroundStyle(.secondary)
         .help(label)
         .accessibilityLabel(label)

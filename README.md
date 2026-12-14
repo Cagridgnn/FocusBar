@@ -4,6 +4,8 @@
 
 A Pomodoro timer that lives in the macOS menu bar.
 
+<img src="docs/demo.gif" width="300" alt="FocusBar menu: a progress ring counts down a focus round, then switches to a green short break. A bar chart shows focus rounds for the last 7 days.">
+
 The interface is in Turkish.
 
 ## Features
