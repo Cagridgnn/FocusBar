@@ -17,7 +17,13 @@ struct FocusBarApp: App {
             if let end { Notifier.schedule(at: end, phase: phase) } else { Notifier.cancel() }
         }
         registerToggleHotKey {
-            if timer.isRunning { timer.pause() } else { timer.start() }
+            if timer.isRunning {
+                timer.pause()
+                HUD.show(symbol: "pause.fill", text: "Duraklatıldı · \(PomodoroTimer.format(timer.remaining))")
+            } else {
+                timer.start()
+                HUD.show(symbol: "play.fill", text: "Başladı · \(PomodoroTimer.format(timer.remaining))")
+            }
         }
         let effects = effects
         Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
