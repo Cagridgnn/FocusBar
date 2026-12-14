@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000010"
-               BuildableName = "PomoCommit.app"
-               BlueprintName = "PomoCommit"
-               ReferencedContainer = "container:PomoCommit.xcodeproj">
+               BuildableName = "FocusBar.app"
+               BlueprintName = "FocusBar"
+               ReferencedContainer = "container:FocusBar.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000011"
-               BuildableName = "PomoCommitTests.xctest"
-               BlueprintName = "PomoCommitTests"
-               ReferencedContainer = "container:PomoCommit.xcodeproj">
+               BuildableName = "FocusBarTests.xctest"
+               BlueprintName = "FocusBarTests"
+               ReferencedContainer = "container:FocusBar.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A10000000000000000000010"
-            BuildableName = "PomoCommit.app"
-            BlueprintName = "PomoCommit"
-            ReferencedContainer = "container:PomoCommit.xcodeproj">
+            BuildableName = "FocusBar.app"
+            BlueprintName = "FocusBar"
+            ReferencedContainer = "container:FocusBar.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A10000000000000000000010"
-            BuildableName = "PomoCommit.app"
-            BlueprintName = "PomoCommit"
-            ReferencedContainer = "container:PomoCommit.xcodeproj">
+            BuildableName = "FocusBar.app"
+            BlueprintName = "FocusBar"
+            ReferencedContainer = "container:FocusBar.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

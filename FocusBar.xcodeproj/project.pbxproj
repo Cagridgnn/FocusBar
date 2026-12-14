@@ -12,24 +12,24 @@
 			containerPortal = A10000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000010;
-			remoteInfo = PomoCommit;
+			remoteInfo = FocusBar;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		A10000000000000000000030 /* PomoCommit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PomoCommit.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A10000000000000000000031 /* PomoCommitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PomoCommitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000030 /* FocusBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FocusBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000031 /* FocusBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FocusBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A10000000000000000000040 /* PomoCommit */ = {
+		A10000000000000000000040 /* FocusBar */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = PomoCommit;
+			path = FocusBar;
 			sourceTree = "<group>";
 		};
-		A10000000000000000000041 /* PomoCommitTests */ = {
+		A10000000000000000000041 /* FocusBarTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = PomoCommitTests;
+			path = FocusBarTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -55,8 +55,8 @@
 		A10000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000040 /* PomoCommit */,
-				A10000000000000000000041 /* PomoCommitTests */,
+				A10000000000000000000040 /* FocusBar */,
+				A10000000000000000000041 /* FocusBarTests */,
 				A10000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,8 +64,8 @@
 		A10000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000030 /* PomoCommit.app */,
-				A10000000000000000000031 /* PomoCommitTests.xctest */,
+				A10000000000000000000030 /* FocusBar.app */,
+				A10000000000000000000031 /* FocusBarTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,9 +73,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A10000000000000000000010 /* PomoCommit */ = {
+		A10000000000000000000010 /* FocusBar */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000072 /* Build configuration list for PBXNativeTarget "PomoCommit" */;
+			buildConfigurationList = A10000000000000000000072 /* Build configuration list for PBXNativeTarget "FocusBar" */;
 			buildPhases = (
 				A10000000000000000000050 /* Sources */,
 				A10000000000000000000051 /* Frameworks */,
@@ -86,18 +86,18 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A10000000000000000000040 /* PomoCommit */,
+				A10000000000000000000040 /* FocusBar */,
 			);
-			name = PomoCommit;
+			name = FocusBar;
 			packageProductDependencies = (
 			);
-			productName = PomoCommit;
-			productReference = A10000000000000000000030 /* PomoCommit.app */;
+			productName = FocusBar;
+			productReference = A10000000000000000000030 /* FocusBar.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A10000000000000000000011 /* PomoCommitTests */ = {
+		A10000000000000000000011 /* FocusBarTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000073 /* Build configuration list for PBXNativeTarget "PomoCommitTests" */;
+			buildConfigurationList = A10000000000000000000073 /* Build configuration list for PBXNativeTarget "FocusBarTests" */;
 			buildPhases = (
 				A10000000000000000000053 /* Sources */,
 				A10000000000000000000054 /* Frameworks */,
@@ -109,13 +109,13 @@
 				A10000000000000000000021 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				A10000000000000000000041 /* PomoCommitTests */,
+				A10000000000000000000041 /* FocusBarTests */,
 			);
-			name = PomoCommitTests;
+			name = FocusBarTests;
 			packageProductDependencies = (
 			);
-			productName = PomoCommitTests;
-			productReference = A10000000000000000000031 /* PomoCommitTests.xctest */;
+			productName = FocusBarTests;
+			productReference = A10000000000000000000031 /* FocusBarTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -137,7 +137,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A10000000000000000000070 /* Build configuration list for PBXProject "PomoCommit" */;
+			buildConfigurationList = A10000000000000000000070 /* Build configuration list for PBXProject "FocusBar" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -151,8 +151,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A10000000000000000000010 /* PomoCommit */,
-				A10000000000000000000011 /* PomoCommitTests */,
+				A10000000000000000000010 /* FocusBar */,
+				A10000000000000000000011 /* FocusBarTests */,
 			);
 		};
 /* End PBXProject section */
@@ -194,7 +194,7 @@
 /* Begin PBXTargetDependency section */
 		A10000000000000000000021 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A10000000000000000000010 /* PomoCommit */;
+			target = A10000000000000000000010 /* FocusBar */;
 			targetProxy = A10000000000000000000020 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -256,7 +256,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.PomoCommit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.FocusBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
 			};
@@ -277,7 +277,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.PomoCommit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.FocusBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
 			};
@@ -290,10 +290,10 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9MQKV6XDB4;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.PomoCommitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.FocusBarTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PomoCommit.app/Contents/MacOS/PomoCommit";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FocusBar.app/Contents/MacOS/FocusBar";
 			};
 			name = Debug;
 		};
@@ -304,17 +304,17 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9MQKV6XDB4;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.PomoCommitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cagridgnn.FocusBarTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PomoCommit.app/Contents/MacOS/PomoCommit";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FocusBar.app/Contents/MacOS/FocusBar";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A10000000000000000000070 /* Build configuration list for PBXProject "PomoCommit" */ = {
+		A10000000000000000000070 /* Build configuration list for PBXProject "FocusBar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000080 /* Debug */,
@@ -323,7 +323,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A10000000000000000000072 /* Build configuration list for PBXNativeTarget "PomoCommit" */ = {
+		A10000000000000000000072 /* Build configuration list for PBXNativeTarget "FocusBar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000082 /* Debug */,
@@ -332,7 +332,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A10000000000000000000073 /* Build configuration list for PBXNativeTarget "PomoCommitTests" */ = {
+		A10000000000000000000073 /* Build configuration list for PBXNativeTarget "FocusBarTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000084 /* Debug */,

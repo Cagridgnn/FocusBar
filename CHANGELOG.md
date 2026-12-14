@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Renamed the app from PomoCommit to FocusBar. The bundle identifier changed too, so settings and the focus log start fresh and macOS asks for notification permission again.
 - Removed the GitHub contributions section and its token setting. If you added a token, delete it on GitHub under Settings → Developer settings.
 
 ## v1.0.0

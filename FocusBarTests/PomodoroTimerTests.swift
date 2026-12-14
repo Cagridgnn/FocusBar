@@ -1,12 +1,12 @@
 import Foundation
 import Testing
-@testable import PomoCommit
+@testable import FocusBar
 
 @MainActor
 struct PomodoroTimerTests {
     let t0 = Date(timeIntervalSinceReferenceDate: 0)
     // Her test kendi boş UserDefaults'unu alır; gerçek ayarlar testleri etkilemez.
-    let defaults = UserDefaults(suiteName: "PomoCommitTests-\(UUID())")!
+    let defaults = UserDefaults(suiteName: "FocusBarTests-\(UUID())")!
 
     func makeTimer() -> PomodoroTimer { PomodoroTimer(defaults: defaults) }
 

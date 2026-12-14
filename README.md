@@ -1,6 +1,6 @@
-# PomoCommit
+# FocusBar
 
-[![CI](https://github.com/Cagridgnn/PomoCommit/actions/workflows/ci.yml/badge.svg)](https://github.com/Cagridgnn/PomoCommit/actions/workflows/ci.yml)
+[![CI](https://github.com/Cagridgnn/FocusBar/actions/workflows/ci.yml/badge.svg)](https://github.com/Cagridgnn/FocusBar/actions/workflows/ci.yml)
 
 A Pomodoro timer that lives in the macOS menu bar.
 
@@ -16,8 +16,8 @@ The interface is in Turkish.
 
 ## Install
 
-1. Download `PomoCommit-v1.0.0.zip` from [Releases](https://github.com/Cagridgnn/PomoCommit/releases), unzip it and move `PomoCommit.app` to `Applications`.
-2. Open it. The app is not notarized, so macOS blocks the first launch. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to PomoCommit.
+1. Download the latest `FocusBar` zip from [Releases](https://github.com/Cagridgnn/FocusBar/releases), unzip it and move `FocusBar.app` to `Applications`.
+2. Open it. The app is not notarized, so macOS blocks the first launch. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to FocusBar.
 3. Allow notifications when asked.
 
 Requires macOS 14 Sonoma or later. Runs on Apple Silicon and Intel.
@@ -27,10 +27,10 @@ Requires macOS 14 Sonoma or later. Runs on Apple Silicon and Intel.
 Requires Xcode 26 or later.
 
 ```bash
-git clone https://github.com/Cagridgnn/PomoCommit.git
-cd PomoCommit
-xcodebuild test -scheme PomoCommit -destination 'platform=macOS'
-open PomoCommit.xcodeproj
+git clone https://github.com/Cagridgnn/FocusBar.git
+cd FocusBar
+xcodebuild test -scheme FocusBar -destination 'platform=macOS'
+open FocusBar.xcodeproj
 ```
 
 To run it from Xcode, choose your own team under **Signing & Capabilities**.

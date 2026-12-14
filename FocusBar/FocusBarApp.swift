@@ -2,7 +2,7 @@ import SwiftUI
 import UserNotifications
 
 @main
-struct PomoCommitApp: App {
+struct FocusBarApp: App {
     private let timer: PomodoroTimer
     private let notificationDelegate = NotificationDelegate()
 
