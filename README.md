@@ -11,7 +11,10 @@ The interface is in Turkish.
 - Countdown in the menu bar, with an icon that changes between focus and break.
 - Start, pause, reset and skip. Defaults: 25 min focus, 5 min short break, and a 15 min long break after every 4 focus rounds. All three are adjustable.
 - A local notification when a phase ends.
-- Focus rounds completed today and this week, kept across restarts.
+- Focus rounds completed each day, kept across restarts.
+- Global shortcut ⌃⌥P to start or pause from any app.
+- Optional auto-start of the next phase.
+- A bar chart of focus rounds over the last 7 days.
 - Optional launch at login.
 - Start and pause from Shortcuts, Spotlight or Siri ("FocusBar başlat"). No setup needed.
 
@@ -50,7 +53,6 @@ Swift 6, SwiftUI, Swift Testing, no third-party dependencies. CI runs the test s
 
 ## Roadmap
 
-- A weekly report of focus rounds with Swift Charts.
 - Homebrew cask and automatic updates.
 
 ## License

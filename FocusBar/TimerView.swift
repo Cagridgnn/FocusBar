@@ -1,3 +1,4 @@
+import Charts
 import SwiftUI
 
 struct TimerView: View {
@@ -97,6 +98,7 @@ struct TimerView: View {
             .buttonStyle(.plain)
             .keyboardShortcut(.defaultAction)
             .accessibilityLabel(timer.isRunning ? "Duraklat" : "Başlat")
+            .help("Başlat/Duraklat (her yerden ⌃⌥P)")
             iconButton("forward.end.fill", "Atla") { timer.skip() }
         }
     }
@@ -112,11 +114,30 @@ struct TimerView: View {
     }
 
     private var stats: some View {
-        HStack(spacing: 16) {
-            Label("Bugün \(timer.focusCount(on: timer.now))", systemImage: "flame.fill")
-            Label("Bu hafta \(timer.weekFocusCount(containing: timer.now))", systemImage: "calendar")
+        let days = timer.recentDays(7, endingAt: timer.now)
+        let total = days.reduce(0) { $0 + $1.count }
+        return VStack(spacing: 6) {
+            Chart(days, id: \.date) { day in
+                BarMark(x: .value("Gün", day.date, unit: .day), y: .value("Tur", day.count))
+                    .foregroundStyle(Calendar.current.isDate(day.date, inSameDayAs: timer.now) ? tint : tint.opacity(0.4))
+                    .cornerRadius(3)
+            }
+            .chartYScale(domain: 0...max(4, days.map(\.count).max() ?? 0))
+            .chartYAxis(.hidden)
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .day)) {
+                    AxisValueLabel(format: .dateTime.weekday(.narrow), centered: true)
+                }
+            }
+            .frame(height: 64)
+            .environment(\.locale, Locale(identifier: "tr_TR"))  // arayüz Türkçe; gün harfleri de öyle olsun
+            .accessibilityLabel("Son 7 günün odak turları")
+            HStack(spacing: 16) {
+                Label("Bugün \(timer.focusCount(on: timer.now))", systemImage: "flame.fill")
+                Label("Son 7 gün \(total)", systemImage: "calendar")
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
         }
-        .font(.caption)
-        .foregroundStyle(.secondary)
     }
 }

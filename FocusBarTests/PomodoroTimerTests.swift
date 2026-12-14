@@ -27,7 +27,7 @@ struct PomodoroTimerTests {
         timer.start(now: now)
         timer.tick(now: now + 25 * 60)
         #expect(timer.focusCount(on: now) == 1)
-        #expect(timer.weekFocusCount(containing: now) == 1)
+        #expect(timer.recentDays(7, endingAt: now).last?.count == 1)
         #expect(makeTimer().focusCount(on: now) == 1)
     }
 
@@ -48,18 +48,38 @@ struct PomodoroTimerTests {
         #expect(timer.focusCount(on: start + 8 * 3600) == 0)
     }
 
-    @Test func weekCountSumsDaysOfSameWeekOnly() {
+    @Test func recentDaysListsLastSevenDaysOldestFirst() {
         let cal = Calendar.current
-        let week = cal.dateInterval(of: .weekOfYear, for: Date())!
+        let today = cal.date(bySettingHour: 12, minute: 0, second: 0, of: Date())!
         let timer = makeTimer()
-        for dayOffset in [0, 2, 2, 7] {  // 7 = sonraki haftanın ilk günü
-            let day = cal.date(byAdding: .day, value: dayOffset, to: week.start)! + 3600
+        for dayOffset in [0, -2, -2, -7] {  // -7 = pencerenin dışında
+            let day = cal.date(byAdding: .day, value: dayOffset, to: today)!
             timer.start(now: day)
             timer.tick(now: day + timer.focusDuration)
             timer.skip()  // moladan odak'a dön
         }
-        #expect(timer.weekFocusCount(containing: week.start) == 3)
-        #expect(timer.weekFocusCount(containing: week.end + 3600) == 1)
+        let days = timer.recentDays(7, endingAt: today)
+        #expect(days.map(\.count) == [0, 0, 0, 0, 2, 0, 1])
+        #expect(cal.isDate(days.last!.date, inSameDayAs: today))
+    }
+
+    @Test func autoStartNextStartsBreakAfterFocusEnds() {
+        let timer = makeTimer()
+        timer.autoStartNext = true
+        timer.start(now: t0)
+        timer.tick(now: t0 + 25 * 60 + 2)
+        #expect(timer.phase == .shortBreak)
+        #expect(timer.isRunning)
+        #expect(timer.remaining == 5 * 60)
+        #expect(makeTimer().autoStartNext)
+    }
+
+    @Test func withoutAutoStartNextPhaseWaits() {
+        let timer = makeTimer()
+        timer.start(now: t0)
+        timer.tick(now: t0 + 25 * 60)
+        #expect(timer.phase == .shortBreak)
+        #expect(!timer.isRunning)
     }
 
     @Test func startsAsStoppedFocusWithFullDuration() {

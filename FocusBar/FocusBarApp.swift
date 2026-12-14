@@ -16,6 +16,9 @@ struct FocusBarApp: App {
         effects.onEndDateChange = { end, phase in
             if let end { Notifier.schedule(at: end, phase: phase) } else { Notifier.cancel() }
         }
+        registerToggleHotKey {
+            if timer.isRunning { timer.pause() } else { timer.start() }
+        }
         let effects = effects
         Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             MainActor.assumeIsolated {

@@ -2,6 +2,8 @@
 
 - New app icon.
 - Start and pause from Shortcuts, Spotlight or Siri.
+- Redesigned menu with a progress ring and a 7-day chart.
+- Global shortcut ⌃⌥P and optional auto-start of the next phase.
 - Renamed the app from PomoCommit to FocusBar. The bundle identifier changed too, so settings and the focus log start fresh and macOS asks for notification permission again.
 - Removed the GitHub contributions section and its token setting. If you added a token, delete it on GitHub under Settings → Developer settings.
 

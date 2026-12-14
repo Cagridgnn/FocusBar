@@ -12,6 +12,7 @@ struct SettingsView: View {
                 minutes("Odak", $timer.focusDuration)
                 minutes("Kısa mola", $timer.shortBreakDuration)
                 minutes("Uzun mola", $timer.longBreakDuration)
+                Toggle("Süre bitince sonraki fazı otomatik başlat", isOn: $timer.autoStartNext)
             }
             Section {
                 Toggle("Oturum açılışında başlat", isOn: $launchAtLogin)

@@ -11,7 +11,7 @@ enum Phase: Equatable {
 final class PomodoroTimer {
     private enum Key {
         static let focus = "focusDuration", shortBreak = "shortBreakDuration", longBreak = "longBreakDuration"
-        static let log = "focusLog"
+        static let log = "focusLog", autoStart = "autoStartNext"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -20,6 +20,8 @@ final class PomodoroTimer {
     var shortBreakDuration: TimeInterval { didSet { defaults.set(shortBreakDuration, forKey: Key.shortBreak) } }
     var longBreakDuration: TimeInterval { didSet { defaults.set(longBreakDuration, forKey: Key.longBreak) } }
     var focusesPerLongBreak = 4
+    /// Süre bitince sonraki faz kendiliğinden başlasın mı.
+    var autoStartNext: Bool { didSet { defaults.set(autoStartNext, forKey: Key.autoStart) } }
 
     /// "yyyy-MM-dd" → o gün tamamlanan odak turu. Günde bir kayıt, büyümesi önemsiz.
     private(set) var focusLog: [String: Int] { didSet { defaults.set(focusLog, forKey: Key.log) } }
@@ -30,6 +32,7 @@ final class PomodoroTimer {
         shortBreakDuration = defaults.object(forKey: Key.shortBreak) as? TimeInterval ?? 5 * 60
         longBreakDuration = defaults.object(forKey: Key.longBreak) as? TimeInterval ?? 15 * 60
         focusLog = defaults.dictionary(forKey: Key.log) as? [String: Int] ?? [:]
+        autoStartNext = defaults.bool(forKey: Key.autoStart)
     }
 
     private(set) var phase: Phase = .focus
@@ -83,6 +86,8 @@ final class PomodoroTimer {
         self.now = now
         if let endDate, now >= endDate {
             advance(completed: true)
+            // Bitiş anından değil şimdiden başlar: uykudan dönünce turlar art arda "tamamlanmasın".
+            if autoStartNext { start(now: now) }
         }
     }
 
@@ -104,12 +109,13 @@ final class PomodoroTimer {
         focusLog[Self.dayKey(date)] ?? 0
     }
 
-    func weekFocusCount(containing date: Date) -> Int {
+    /// `date` dahil son `count` gün, eskiden yeniye: grafik için.
+    func recentDays(_ count: Int, endingAt date: Date) -> [(date: Date, count: Int)] {
         let calendar = Calendar.current
-        guard let week = calendar.dateInterval(of: .weekOfYear, for: date) else { return 0 }
-        return (0..<7)
-            .compactMap { calendar.date(byAdding: .day, value: $0, to: week.start) }
-            .reduce(0) { $0 + focusCount(on: $1) }
+        let today = calendar.startOfDay(for: date)
+        return (0..<count).reversed()
+            .compactMap { calendar.date(byAdding: .day, value: -$0, to: today) }
+            .map { ($0, focusCount(on: $0)) }
     }
 
     static func dayKey(_ date: Date) -> String {
