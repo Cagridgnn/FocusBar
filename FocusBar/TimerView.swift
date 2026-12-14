@@ -19,17 +19,11 @@ struct TimerView: View {
                 .monospacedDigit()
             HStack {
                 Button(timer.isRunning ? "Duraklat" : "Başlat") {
-                    if timer.isRunning {
-                        timer.pause()
-                        Notifier.cancel()
-                    } else {
-                        timer.start()
-                        if let end = timer.endDate { Notifier.schedule(at: end, phase: timer.phase) }
-                    }
+                    if timer.isRunning { timer.pause() } else { timer.start() }
                 }
                 .keyboardShortcut(.defaultAction)
-                Button("Sıfırla") { timer.reset(); Notifier.cancel() }
-                Button("Atla") { timer.skip(); Notifier.cancel() }
+                Button("Sıfırla") { timer.reset() }
+                Button("Atla") { timer.skip() }
             }
             Text("Bugün: \(timer.focusCount(on: timer.now)) tur · Bu hafta: \(timer.weekFocusCount(containing: timer.now)) tur")
                 .font(.caption)

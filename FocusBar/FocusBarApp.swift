@@ -3,16 +3,25 @@ import UserNotifications
 
 @main
 struct FocusBarApp: App {
-    private let timer: PomodoroTimer
+    /// Kestirmeler (App Intents) de aynı zamanlayıcıya erişsin diye paylaşılan örnek.
+    static let timer = PomodoroTimer()
     private let notificationDelegate = NotificationDelegate()
+    private let effects = TimerEffects()
+    private var timer: PomodoroTimer { Self.timer }
 
     init() {
-        let timer = PomodoroTimer()
-        self.timer = timer
+        let timer = Self.timer
         UNUserNotificationCenter.current().delegate = notificationDelegate
         Notifier.requestPermission()
+        effects.onEndDateChange = { end, phase in
+            if let end { Notifier.schedule(at: end, phase: phase) } else { Notifier.cancel() }
+        }
+        let effects = effects
         Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
-            MainActor.assumeIsolated { timer.tick() }
+            MainActor.assumeIsolated {
+                timer.tick()
+                effects.sync(timer)
+            }
         }
     }
 

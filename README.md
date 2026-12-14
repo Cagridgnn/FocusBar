@@ -13,6 +13,7 @@ The interface is in Turkish.
 - A local notification when a phase ends.
 - Focus rounds completed today and this week, kept across restarts.
 - Optional launch at login.
+- Start and pause from Shortcuts, Spotlight or Siri ("FocusBar başlat"). No setup needed.
 
 ## Install
 
@@ -41,13 +42,14 @@ To run it from Xcode, choose your own team under **Signing & Capabilities**.
 | --- | --- |
 | `PomodoroTimer.swift` | Phase state machine. Stores the phase's end time instead of counting seconds, so sleep does not skew the timer. Persists durations and the daily focus log. |
 | `Notifier.swift` | Schedules and cancels the phase-end notification. |
+| `TimerEffects.swift` | Watches the timer and schedules or cancels the notification, whether the change came from the menu, a shortcut or the timer ending. |
+| `Intents.swift` | App Intents that expose start and pause to Shortcuts, Spotlight and Siri. |
 | `TimerView.swift`, `SettingsView.swift` | SwiftUI menu bar window and settings. |
 
 Swift 6, SwiftUI, Swift Testing, no third-party dependencies. CI runs the test suite on every push.
 
 ## Roadmap
 
-- Turn on a macOS Focus mode while a focus round runs.
 - A weekly report of focus rounds with Swift Charts.
 - Homebrew cask and automatic updates.
 
