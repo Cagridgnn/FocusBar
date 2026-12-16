@@ -10,7 +10,10 @@ final class TimerEffects {
 
     func sync(_ timer: PomodoroTimer) {
         if timer.endDate != lastEndDate {
+            let finished = lastEndDate.map { $0 <= timer.now } ?? false
             lastEndDate = timer.endDate
+            // Süre doldu: kurulu bildirim gösterilecek, iptal edilmemeli.
+            if timer.endDate == nil && finished { return }
             onEndDateChange(timer.endDate, timer.phase)
         }
     }

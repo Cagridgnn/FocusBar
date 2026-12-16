@@ -3,7 +3,6 @@ import UserNotifications
 
 /// Faz başlarken bitiş anına yerel bildirim kurar; duraklatınca/sıfırlayınca iptal eder.
 enum Notifier {
-    private static let id = "phaseEnd"
     private static var center: UNUserNotificationCenter { .current() }
 
     static func requestPermission() {
@@ -16,11 +15,11 @@ enum Notifier {
         content.body = phase == .focus ? "Mola zamanı." : "Yeni odak turuna hazır mısın?"
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, date.timeIntervalSinceNow), repeats: false)
-        center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        center.add(UNNotificationRequest(identifier: "phaseEnd-\(date.timeIntervalSince1970)", content: content, trigger: trigger))
     }
 
     static func cancel() {
-        center.removePendingNotificationRequests(withIdentifiers: [id])
+        center.removeAllPendingNotificationRequests()
     }
 }
 

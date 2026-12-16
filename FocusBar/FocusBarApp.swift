@@ -44,9 +44,5 @@ struct FocusBarApp: App {
             }
         }
         .menuBarExtraStyle(.window)
-
-        Settings {
-            SettingsView(timer: timer)
-        }
     }
 }

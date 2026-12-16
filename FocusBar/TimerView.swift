@@ -22,7 +22,27 @@ struct TimerView: View {
         return total > 0 ? 1 - timer.remaining / total : 0
     }
 
+    @State private var showingSettings = false
+
     var body: some View {
+        Group {
+            if showingSettings {
+                VStack(alignment: .leading, spacing: 8) {
+                    Button { showingSettings = false } label: { Label("Geri", systemImage: "chevron.left") }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.secondary)
+                        .font(.callout)
+                    SettingsView(timer: timer)
+                }
+            } else {
+                main
+            }
+        }
+        .padding(16)
+        .frame(width: 260)
+    }
+
+    private var main: some View {
         VStack(spacing: 14) {
             ring
             cycleDots
@@ -30,9 +50,7 @@ struct TimerView: View {
             stats
             Divider()
             HStack {
-                // LSUIElement uygulamada ayar penceresi arkada açılabiliyor; önce öne al.
-                SettingsLink { Label("Ayarlar", systemImage: "gearshape") }
-                    .simultaneousGesture(TapGesture().onEnded { NSApp.activate() })
+                Button { showingSettings = true } label: { Label("Ayarlar", systemImage: "gearshape") }
                 Spacer()
                 Button { NSApplication.shared.terminate(nil) } label: { Label("Çıkış", systemImage: "power") }
             }
@@ -40,8 +58,6 @@ struct TimerView: View {
             .foregroundStyle(.secondary)
             .font(.callout)
         }
-        .padding(16)
-        .frame(width: 260)
     }
 
     private var ring: some View {

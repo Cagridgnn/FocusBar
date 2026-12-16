@@ -12,7 +12,7 @@ struct SettingsView: View {
                 minutes("Odak", $timer.focusDuration)
                 minutes("Kısa mola", $timer.shortBreakDuration)
                 minutes("Uzun mola", $timer.longBreakDuration)
-                Toggle("Süre bitince sonraki fazı otomatik başlat", isOn: $timer.autoStartNext)
+                Toggle("Sonraki fazı otomatik başlat", isOn: $timer.autoStartNext)
             }
             Section {
                 Toggle("Oturum açılışında başlat", isOn: $launchAtLogin)
@@ -22,16 +22,24 @@ struct SettingsView: View {
                 }
             }
         }
-        .formStyle(.grouped)
-        .frame(width: 360)
+        .formStyle(.columns)
     }
 
     private func minutes(_ title: String, _ seconds: Binding<TimeInterval>) -> some View {
-        Stepper(
-            "\(title): \(Int(seconds.wrappedValue / 60)) dk",
-            value: Binding(get: { seconds.wrappedValue / 60 }, set: { seconds.wrappedValue = $0 * 60 }),
-            in: 1...120
+        let value = Binding<Int>(
+            get: { Int(seconds.wrappedValue / 60) },
+            set: { seconds.wrappedValue = TimeInterval(min(max($0, 1), 120) * 60) }
         )
+        return LabeledContent(title) {
+            HStack(spacing: 6) {
+                TextField(title, value: value, format: .number)
+                    .labelsHidden()
+                    .multilineTextAlignment(.trailing)
+                    .frame(width: 48)
+                Text("dk").foregroundStyle(.secondary)
+                Stepper(title, value: value, in: 1...120).labelsHidden()
+            }
+        }
     }
 
     private func setLaunchAtLogin(_ enabled: Bool) {
