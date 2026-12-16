@@ -1,3 +1,9 @@
+## v1.1.1
+
+- Fixed: the notification at the end of a phase was often cancelled before it showed.
+- Settings now open inside the menu instead of a separate window.
+- Durations can be typed in, not only changed with the arrows.
+
 ## v1.1.0
 
 - New app icon.
