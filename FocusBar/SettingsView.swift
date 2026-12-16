@@ -7,22 +7,27 @@ struct SettingsView: View {
     @State private var loginError: String?
 
     var body: some View {
-        Form {
-            Section("Süreler") {
-                minutes("Odak", $timer.focusDuration)
-                minutes("Kısa mola", $timer.shortBreakDuration)
-                minutes("Uzun mola", $timer.longBreakDuration)
-                Toggle("Sonraki fazı otomatik başlat", isOn: $timer.autoStartNext)
-            }
-            Section {
-                Toggle("Oturum açılışında başlat", isOn: $launchAtLogin)
-                    .onChange(of: launchAtLogin) { _, enabled in setLaunchAtLogin(enabled) }
-                if let loginError {
-                    Text(loginError).font(.caption).foregroundStyle(.red)
-                }
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Süreler").font(.headline)
+            minutes("Odak", $timer.focusDuration)
+            minutes("Kısa mola", $timer.shortBreakDuration)
+            minutes("Uzun mola", $timer.longBreakDuration)
+            Divider()
+            toggle("Sonraki fazı otomatik başlat", $timer.autoStartNext)
+            toggle("Oturum açılışında başlat", $launchAtLogin)
+                .onChange(of: launchAtLogin) { _, enabled in setLaunchAtLogin(enabled) }
+            if let loginError {
+                Text(loginError).font(.caption).foregroundStyle(.red)
             }
         }
-        .formStyle(.columns)
+    }
+
+    private func toggle(_ title: String, _ isOn: Binding<Bool>) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Toggle(title, isOn: isOn).labelsHidden().toggleStyle(.switch).controlSize(.small)
+        }
     }
 
     private func minutes(_ title: String, _ seconds: Binding<TimeInterval>) -> some View {
@@ -30,15 +35,15 @@ struct SettingsView: View {
             get: { Int(seconds.wrappedValue / 60) },
             set: { seconds.wrappedValue = TimeInterval(min(max($0, 1), 120) * 60) }
         )
-        return LabeledContent(title) {
-            HStack(spacing: 6) {
-                TextField(title, value: value, format: .number)
-                    .labelsHidden()
-                    .multilineTextAlignment(.trailing)
-                    .frame(width: 48)
-                Text("dk").foregroundStyle(.secondary)
-                Stepper(title, value: value, in: 1...120).labelsHidden()
-            }
+        return HStack(spacing: 6) {
+            Text(title)
+            Spacer()
+            TextField(title, value: value, format: .number)
+                .labelsHidden()
+                .multilineTextAlignment(.trailing)
+                .frame(width: 44)
+            Text("dk").foregroundStyle(.secondary)
+            Stepper(title, value: value, in: 1...120).labelsHidden()
         }
     }
 
