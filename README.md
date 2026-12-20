@@ -23,8 +23,7 @@ The interface is in Turkish.
 ## Install
 
 1. Download the latest `FocusBar` zip from [Releases](https://github.com/Cagridgnn/FocusBar/releases), unzip it and move `FocusBar.app` to `Applications`.
-2. Open it. The app is not notarized, so macOS blocks the first launch. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to FocusBar.
-3. Allow notifications when asked.
+2. Open it and allow notifications when asked.
 
 Requires macOS 14 Sonoma or later. Runs on Apple Silicon and Intel.
 
